@@ -19,18 +19,19 @@ describe("build", () => {
     assert.ok(pkg.files.includes("dist"))
   })
 
-  it("compiles JSX away and rewrites .ts imports", () => {
+  it("uses the V2 plugin API and rewrites .ts imports", () => {
     const out = readFileSync(path.join(root, "dist/tui.js"), "utf8")
     assert.doesNotMatch(out, /<(Show|text|b)\b/)
-    assert.match(out, /from "@opentui\/solid"/)
-    assert.match(out, /from "\.\/state\.js"/)
+    assert.match(out, /from "@opencode\/plugin\/tui"/)
+    assert.match(out, /from "\.\/toggle\.js"/)
+    assert.doesNotMatch(out, /permission\.mode|import\.meta\.url/)
   })
 
   it("compiled module exports the plugin object", async () => {
-    // solid-js/@opentui/solid are provided by opencode at runtime; here we only
-    // check state.js loads standalone and has the expected helpers.
-    const state = await import(path.join(root, "dist/state.js"))
-    assert.equal(typeof state.isAutoFromCommands, "function")
-    assert.equal(state.PERMISSION_MODE_COMMAND, "permission.mode")
+    // The host supplies the TUI runtime; filesystem helpers load standalone.
+    const toggle = await import(path.join(root, "dist/toggle.js"))
+    assert.equal(typeof toggle.togglePermissions, "function")
+    assert.equal(typeof toggle.createToggleCommand, "function")
+    assert.equal(toggle.cliConfigPath({}, "/home/test"), "/home/test/.config/opencode/cli.json")
   })
 })

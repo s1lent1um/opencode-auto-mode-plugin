@@ -1,11 +1,6 @@
-// Compiles src/ to dist/ with the same Babel setup opencode uses for local
-// .tsx plugins (@opentui/solid/scripts/solid-transform.js).
-//
-// Why a build step: opencode's runtime Solid JSX transform skips anything under
-// node_modules, so an npm-installed plugin must ship plain JS.
+// Ship plain JavaScript with rewritten imports for npm-installed plugins.
 import { transformAsync } from "@babel/core"
 import ts from "@babel/preset-typescript"
-import solid from "babel-preset-solid"
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 
@@ -20,7 +15,6 @@ for (const name of await readdir(srcDir)) {
   if (!/\.tsx?$/.test(name)) continue
   const filename = path.join(srcDir, name)
   const presets = []
-  if (name.endsWith(".tsx")) presets.push([solid, { moduleName: "@opentui/solid", generate: "universal" }])
   presets.push([ts, { rewriteImportExtensions: true }])
   const result = await transformAsync(await readFile(filename, "utf8"), {
     filename,

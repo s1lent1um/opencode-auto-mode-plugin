@@ -1,7 +1,7 @@
 {
   "name": "@s1lent1um/opencode-auto-mode-plugin",
-  "version": "0.1.2",
-  "description": "OpenCode TUI plugin: hotkey and on/off indicator for auto-approve permissions",
+  "version": "0.2.0",
+  "description": "OpenCode V2 TUI plugin: Ctrl+Y to toggle auto-approve permissions",
   "keywords": [
     "opencode",
     "opencode-plugin",
@@ -19,10 +19,7 @@
   "type": "module",
   "exports": {
     "./tui": {
-      "import": "./dist/tui.js",
-      "config": {
-        "keybind": "<leader>p"
-      }
+      "import": "./dist/tui.js"
     }
   },
   "files": [
@@ -30,7 +27,8 @@
     "src"
   ],
   "engines": {
-    "opencode": ">=1.18.0 <2"
+    "opencode": ">=2.6.6 <3",
+    "node": ">=22.18.0"
   },
   "publishConfig": {
     "access": "public"
@@ -43,31 +41,18 @@
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "peerDependencies": {
-    "@opencode-ai/plugin": ">=1.18.0",
-    "@opentui/solid": ">=0.4.5",
-    "solid-js": "^1.9.0"
+    "@opencode/plugin": ">=2.6.6 <3"
   },
   "peerDependenciesMeta": {
-    "@opencode-ai/plugin": {
-      "optional": true
-    },
-    "@opentui/solid": {
-      "optional": true
-    },
-    "solid-js": {
+    "@opencode/plugin": {
       "optional": true
     }
   },
   "devDependencies": {
     "@babel/core": "^7.28.0",
     "@babel/preset-typescript": "^7.27.1",
-    "@opencode-ai/plugin": "^1.18.32",
-    "@opentui/core": "^0.4.5",
-    "@opentui/keymap": "^0.4.5",
-    "@opentui/solid": "^0.4.5",
+    "@opencode/plugin": "^2.6.6",
     "@types/node": "^26.6.4",
-    "babel-preset-solid": "^1.9.12",
-    "solid-js": "^1.9.12",
     "typescript": "^5.8.2"
   }
 }
